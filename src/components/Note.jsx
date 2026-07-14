@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -10,15 +11,15 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
-export function Note() {
+export function Note({ note }) {
+  const [edit, setEdit] = useState(false);
   return (
-    <Card className="w-full max-w-sm">
+    <Card className="w-full flex-1 max-w-sm min-w-[350px]">
       <CardHeader>
-        <CardTitle>Login to your account</CardTitle>
-        <CardDescription>
-          Enter your email below to login to your account
-        </CardDescription>
+        <CardTitle>Not tags Provided</CardTitle>
+        <CardDescription>Created on -</CardDescription>
         <CardAction>
           <Button variant="link">Sign Up</Button>
         </CardAction>
@@ -27,36 +28,69 @@ export function Note() {
         <form>
           <div className="flex flex-col gap-6">
             <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">Title</Label>
               <Input
-                id="email"
-                type="email"
-                placeholder="m@example.com"
+                id="title"
+                type="text"
+                placeholder="Just do it..."
                 required
+                value={note.title}
+                disabled={!edit}
               />
             </div>
             <div className="grid gap-2">
-              <div className="flex items-center">
-                <Label htmlFor="password">Password</Label>
-                <a
-                  href="#"
-                  className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                >
-                  Forgot your password?
-                </a>
-              </div>
-              <Input id="password" type="password" required />
+              <Label htmlFor="content">Content</Label>
+              <Textarea
+                id="content"
+                placeholder="Write your note here..."
+                className="min-h-40 resize-none"
+                required
+                disabled={!edit}
+                value={note.text}
+              />
+            </div>
+
+            <div className="grid gap-2">
+              <Label htmlFor="tags">Tags</Label>
+              <Input
+                id="tags"
+                type="text"
+                placeholder="No tags provided"
+                disabled={!edit}
+                value={note?.tags.join(", ")}
+              />
             </div>
           </div>
         </form>
       </CardContent>
       <CardFooter className="flex-col gap-2">
-        <Button type="submit" className="w-full">
-          Login
-        </Button>
-        <Button variant="outline" className="w-full">
-          Login with Google
-        </Button>
+        {edit ? (
+          <>
+            <Button
+              type="submit"
+              className="w-full"
+              onClick={() => setEdit(true)}
+            >
+              Save
+            </Button>
+            <Button variant="outline" className="w-full">
+              Cancle
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button
+              type="submit"
+              className="w-full"
+              onClick={() => setEdit(true)}
+            >
+              Edit{" "}
+            </Button>
+            <Button variant="outline" className="w-full">
+              Delete
+            </Button>
+          </>
+        )}
       </CardFooter>
     </Card>
   );

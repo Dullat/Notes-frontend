@@ -1,23 +1,24 @@
 import { useState, useEffect } from "react";
+import { useNotes } from "@/context/NotesContext.jsx";
 import { Note } from "../components/Note.jsx";
+import { NoteForm } from "../components/NoteForm.jsx";
 const Notes = () => {
-  const [notes, setNotes] = useState([]);
   const [refresh, setRefresh] = useState(true);
 
-  useEffect(() => {
-    const getNotes = () => {
-      const notes = localStorage.getItem("notes");
-      setNotes(notes ? JSON.parse(notes) : [1, 2, 3]);
-    };
-
-    getNotes();
-  }, [refresh]);
-
+  const { notes } = useNotes();
+  console.log(
+    [...notes]
+      .sort((a, b) => b.lastUpdated - a.lastUpdated)
+      .map((n) => n.title),
+  );
   return (
-    <main>
-      {notes.map((note) => (
-        <Note />
-      ))}
+    <main className="flex flex-wrap gap-4">
+      <NoteForm />
+      {[...notes]
+        .sort((a, b) => b.lastUpdated - a.lastUpdated)
+        .map((note) => (
+          <Note key={note.id} note={note} />
+        ))}
     </main>
   );
 };
